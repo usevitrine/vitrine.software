@@ -20,6 +20,15 @@ import phoneComics from '../assets/shots/phone-comics.png';
 // The Downloads mock-up's new files: thumbnails from the demo library (woodblock prints and landscapes, like its searches).
 const newFiles = Object.values(import.meta.glob<{ default: ImageMetadata }>('../assets/new/*.webp', { eager: true })).map((m) => m.default);
 
+const newAlts = [
+  'Woodblock print: a sailing boat with passengers',
+  'Woodblock print: a canal in the snow',
+  'Painting: a tropical valley with a waterfall and mountains',
+  'Woodblock print: a pine-covered headland by the sea',
+  'Painting: a field of poppies under a blue sky',
+  'Woodblock print: travelers by a river and a bamboo grove',
+];
+
 const release = await latestRelease();
 const windows = release.windows ?? RELEASES;
 const nixExample = `# your flake's inputs
@@ -51,7 +60,10 @@ vitrine.nixosModules.default
 })`;
 
 const title = 'Vitrine - a fast, self-hosted media library with a built-in downloader';
+// (search engines want 25 to 160 characters)
 const description =
+  'Free, open-source, self-hosted media library for images, videos and comics: fast tag search and a built-in gallery downloader. A lean Hydrus alternative.';
+const about =
   'Vitrine is a free, open-source, self-hosted media library for images and videos: booru-style tag search in milliseconds, a built-in gallery downloader with subscriptions, comics, and one web app for phone and desktop. A lean Hydrus alternative for Docker, NixOS and Windows.';
 
 // The hero's wall of thumbnails: shapes in the app's colors that settle into Rows as the page opens.
@@ -102,7 +114,7 @@ const jsonld = [
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'Vitrine',
-    description,
+    description: about,
     url: 'https://vitrine.software',
     applicationCategory: 'MultimediaApplication',
     operatingSystem: 'Windows, Linux, macOS, Docker, NixOS',
@@ -255,7 +267,7 @@ const more = [
         {
           newFiles.map((src, i) => (
             <i style={`--i:${i}`}>
-              <Image src={src} alt="" width={120} height={120} fit="cover" layout="fixed" />
+              <Image src={src} alt={newAlts[i]} width={120} height={120} fit="cover" layout="fixed" />
               <span>NEW</span>
             </i>
           ))
